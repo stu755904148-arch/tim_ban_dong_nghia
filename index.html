@@ -1,0 +1,150 @@
+<!DOCTYPE html>
+<html lang="vi"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Tìm bạn đồng nghĩa</title>
+<meta name="claude:search" content="Trò chơi học Tiếng Việt lớp 5 về từ đồng nghĩa, phong cách hoạt hình dễ thương. Học sinh chọn một trong ba mức độ (nhận biết, thông hiểu, vận dụng) rồi làm sáu thử thách: trắc nghiệm, nối từ, thay thế từ, tìm từ khác nghĩa, đặt câu, chọn từ hợp ngữ cảnh. Có hồ sơ và âm thanh.">
+<link href="https://fonts.googleapis.com/css2?family=Baloo+2:wght@500;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--sky:#bfe9ff;--sky2:#f1fbff;--ink:#2b2d5b;--card:#fff;--tink:#2b2d5b;--board:#2f5d50;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--sky:#1d2a52;--sky2:#2b3a73;--ink:#f3f4ff;--card:#33417f}}
+:root[data-theme="dark"]{--sky:#1d2a52;--sky2:#2b3a73;--ink:#f3f4ff;--card:#33417f}
+html{scroll-padding-top:env(safe-area-inset-top,0px)}
+*{box-sizing:border-box}
+body{margin:0;min-height:100vh;font:600 19px/1.4 "Baloo 2","Nunito","Segoe UI",system-ui,sans-serif;color:var(--ink);background:linear-gradient(var(--sky),var(--sky2));background-attachment:fixed;overflow-x:hidden}
+.cloud{position:fixed;width:140px;height:44px;background:#fff;border-radius:44px;opacity:.65;z-index:0;animation:drift 40s linear infinite}
+.cloud:before{content:"";position:absolute;left:24px;top:-24px;width:60px;height:60px;background:#fff;border-radius:50%}
+@keyframes drift{from{transform:translateX(-200px)}to{transform:translateX(110vw)}}
+button{font:inherit;cursor:pointer;border:0;color:inherit}
+button:focus-visible,input:focus-visible,textarea:focus-visible{outline:4px solid #8f6bff;outline-offset:3px}
+header{position:relative;z-index:2;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:10px;padding:12px 16px}
+.ib{width:52px;height:52px;border-radius:50%;background:#fff;font-size:26px;box-shadow:0 5px 0 rgba(43,45,91,.2);margin-right:8px}
+h1{margin:0;text-align:center;font-weight:800;font-size:clamp(24px,5vw,46px);line-height:1.1;text-shadow:0 3px 0 #fff,0 0 8px #fff}
+h1 span:nth-child(1){color:#ff6b81}h1 span:nth-child(2){color:#f5a800}h1 span:nth-child(3){color:#7a55f5}
+.pf{display:flex;align-items:center;gap:8px;background:#fff;color:#2b2d5b;border-radius:30px;padding:6px 16px 6px 8px;box-shadow:0 5px 0 rgba(43,45,91,.2)}
+.pf span{font-size:30px}
+main{position:relative;z-index:1;max-width:980px;margin:0 auto;padding:8px 16px 40px}
+.hero{display:flex;align-items:center;justify-content:center;gap:16px;margin-bottom:20px}
+.hero svg{width:110px;flex:none;animation:hop 2.4s ease-in-out infinite}
+@keyframes hop{50%{transform:translateY(-10px)}}
+.bub{position:relative;background:#fff;color:#2b2d5b;border-radius:24px;padding:12px 20px;margin:0;max-width:420px;font-size:21px}
+.bub:before{content:"";position:absolute;left:-14px;top:50%;margin-top:-10px;border:10px solid transparent;border-right-color:#fff;border-left:0}
+.tiles{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:22px}
+.tile{display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;min-height:200px;padding:20px;border-radius:36px;background:var(--c);color:var(--tink);box-shadow:0 10px 0 rgba(43,45,91,.22);border:5px solid #fff;transition:transform .12s}
+.tile:hover{transform:translateY(-4px) rotate(-1deg)}.tile:active{transform:translateY(5px);box-shadow:0 4px 0 rgba(43,45,91,.22)}
+.tile i{font-style:normal;font-size:68px;line-height:1.1}.tile b{font-size:28px;font-weight:800;text-align:center}.tile small{font-size:17px;font-weight:500}
+.sub{max-width:760px;margin:0 auto}
+.back{margin-top:24px;background:#fff;color:#2b2d5b;border-radius:30px;padding:8px 22px;box-shadow:0 5px 0 rgba(43,45,91,.2)}
+.card{background:var(--card);border-radius:32px;padding:24px;box-shadow:0 10px 0 rgba(43,45,91,.15);border:5px solid #fff;margin-top:16px}
+.board{background:var(--board);color:#fff;border:12px solid #c68b4e;border-radius:22px;padding:34px 28px;text-align:center;font-size:clamp(21px,3.4vw,30px);box-shadow:0 10px 0 rgba(43,45,91,.2)}
+.board h2{margin:0 0 12px;font-size:1.25em;color:#ffe27a}
+.go{display:block;margin:24px auto 0;background:#5fcf6b;color:#14411d;font-weight:800;font-size:26px;border-radius:40px;padding:10px 44px;box-shadow:0 7px 0 #36a443}
+.go:active{transform:translateY(5px);box-shadow:0 2px 0 #36a443}.go.alt{background:#ffd23f;color:#4a3a00;box-shadow:0 7px 0 #d4a900}
+.bar{display:flex;justify-content:space-between;align-items:center;gap:12px;flex-wrap:wrap}
+.bar h2{margin:0;font-size:clamp(22px,4vw,32px);font-weight:800}
+.sc{background:#fff;color:#2b2d5b;border-radius:24px;padding:4px 18px;font-weight:800}
+.prog{height:14px;background:rgba(255,255,255,.7);border-radius:10px;margin-top:10px;overflow:hidden}.prog i{display:block;height:100%;background:#5fcf6b;border-radius:10px;transition:width .3s}
+.q{text-align:center;font-size:clamp(22px,3.6vw,30px);margin:6px 0 20px;font-weight:700}
+.kw{display:inline-block;background:#ffe27a;color:#2b2d5b;border-radius:16px;padding:0 18px;font-weight:800;font-size:1.3em}
+.opts{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+.opt{background:#fff;color:#2b2d5b;border:4px solid #ffd96a;border-radius:24px;padding:16px 10px;font-weight:700;font-size:clamp(19px,3vw,26px);box-shadow:0 6px 0 rgba(43,45,91,.15);transition:transform .1s}
+.opt:hover:not(:disabled){transform:translateY(-3px)}
+.opt.sel{background:#fff3b0}
+.ok{background:#2d8cff!important;border-color:#1b6fd6!important;color:#fff!important}
+.bad{background:#ff4d5e!important;border-color:#d62f40!important;color:#fff!important}
+.ok.blink{animation:blink .6s 2}.bad.shake{animation:shake .45s}
+@keyframes blink{50%{opacity:.3}}@keyframes shake{25%{transform:translateX(-8px)}75%{transform:translateX(8px)}}
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px 28px}.col{display:grid;gap:12px;align-content:start}
+.fb{margin-top:18px;border-radius:24px;padding:14px 20px;background:#e7f7e5;color:#14411d;font-size:20px}.fb.no{background:#ffe6e9;color:#6b1420}
+.next{margin:14px 0 0 auto}.next.go{margin:14px 0 0 auto;display:block;font-size:22px;padding:8px 32px}
+.pair{display:grid;gap:8px;margin-bottom:18px}.pair label{display:block;font-weight:800}
+textarea,input[type=text],input[type=date]{width:100%;font:600 19px "Baloo 2",sans-serif;color:#2b2d5b;background:#fff;border:4px solid #ffd96a;border-radius:18px;padding:8px 14px}
+textarea{resize:vertical;min-height:58px}
+.end{text-align:center}.end h2{font-size:34px;margin:6px 0}.stars{font-size:56px;letter-spacing:6px}.row{display:flex;gap:18px;justify-content:center;flex-wrap:wrap}.row .go{margin:20px 0 0}
+.fields{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:14px}.fields label{display:grid;gap:4px;font-weight:800}
+table{width:100%;border-collapse:collapse;margin-top:12px}td,th{padding:10px 8px;text-align:left;border-bottom:3px dotted rgba(127,127,160,.4)}
+.meter{height:16px;background:rgba(127,127,160,.25);border-radius:10px;overflow:hidden;min-width:90px}.meter i{display:block;height:100%;background:#2d8cff}
+.vol{display:flex;align-items:center;gap:6px;background:#fff;color:#2b2d5b;border-radius:30px;padding:0 16px 0 0;box-shadow:0 5px 0 rgba(43,45,91,.2)}.vol .ib{box-shadow:none;margin:0}.vol input{width:96px;accent-color:#ff6b81}
+body.wl header{display:none}.welcome{max-width:620px;margin:0 auto;text-align:center}.welcome svg{width:130px;animation:hop 2.4s ease-in-out infinite}.welcome h1{font-size:clamp(34px,8vw,64px);margin:4px 0 14px}.welcome .card{text-align:left}.welcome .fields{grid-template-columns:1fr}.welcome .go{margin-top:20px}
+@media(max-width:640px){header{grid-template-columns:auto 1fr}.pf{grid-column:1/-1;justify-self:end;grid-row:1}.opts,.cols{gap:10px}.hero{flex-direction:column}.bub:before{display:none}.tile{min-height:150px}.pf b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+</style></head><body>
+<div class="cloud" style="top:90px;animation-delay:-8s"></div><div class="cloud" style="top:260px;animation-delay:-26s;animation-duration:55s"></div>
+<header>
+<div style="display:flex;align-items:center;gap:10px;flex-wrap:wrap"><button class="ib" style="margin:0" onclick="go('home')" title="Trang chủ" aria-label="Trang chủ">🏠</button><div class="vol"><button class="ib" id="vi" onclick="tg()" title="Bật tắt âm thanh" aria-label="Bật tắt âm thanh">🔊</button><input type="range" id="vr" min="0" max="1" step="0.05" value="0.7" oninput="sv(this.value)" aria-label="Âm lượng"></div></div>
+<h1><span>TÌM</span> <span>BẠN</span> <span>ĐỒNG NGHĨA</span></h1>
+<button class="pf" onclick="go('prof')"><span>🐥</span><b>Hồ sơ của em</b></button>
+</header>
+<main id="app"></main>
+<script>
+const LV=[
+{id:'nb',n:'Mức độ Nhận biết',e:'🌱',c:'#9be38f',d:['nb1','nb2']},
+{id:'th',n:'Mức độ Thông hiểu',e:'💡',c:'#ffe27a',d:['th1','th2']},
+{id:'vd',n:'Mức độ Vận dụng',e:'🚀',c:'#ffa8b4',d:['vd1','vd2']}];
+const CH={
+nb1:{t:'Tìm từ đồng nghĩa',e:'🔍',i:'Em hãy lựa chọn từ có nghĩa giống hoặc gần giống với từ đã cho.',ty:'mcq',pick:10,f:q=>`Từ đồng nghĩa với <span class="kw">${q}</span> là:`,
+d:['Chăm chỉ=Siêng năng|Lười biếng|Nhanh nhẹn|Vụng về','Dũng cảm=Gan dạ|Nhút nhát|Hiền lành|Nóng nảy','Bao la=Mênh mông|Chật hẹp|Nhỏ bé|Gồ ghề','Vui sướng=Sung sướng|Buồn bã|Lo lắng|Bối rối','Bảo vệ=Gìn giữ|Phá hoại|Tàn phá|Xâm phạm','Cần cù=Chịu khó|Lười nhác|Chậm chạp|Cẩu thả','Quê hương=Quê nhà|Đất khách|Đất lạ|Phố thị','Khổng lồ=To lớn|Bé nhỏ|Tí hon|Nhỏ nhắn','Nhân hậu=Nhân ái|Ích kỉ|Gian xảo|Tham lam','Hiền lành=Hiền hậu|Hung dữ|Độc ác|Nghịch ngợm','Cẩn thận=Chỉn chu|Bất cẩn|Cẩu thả|Lịch sự','Khiêm tốn=Khiêm nhường|Kiêu căng|Từ tốn|Ngạo mạn','Lịch sự=Lễ phép|Thô lỗ|Cọc cằn|Sạch sẽ','Bình đẳng=Công bằng|Thiên vị|Bất công|Bình thường','Chậm chạp=Chậm rãi|Nhanh nhẹn|Hoạt bát|Tháo vát','Sạch sẽ=Ngăn nắp|Bừa bộn|Vụng về|To lớn','Hẹp=Chật chội|Rộng lớn|Dài|Mênh mông']},
+nb2:{t:'Nối từ đồng nghĩa',e:'🔗',i:'Em hãy nối các thẻ từ ở cột bên trái với từ có nghĩa tương ứng ở cột bên phải nhé!',ty:'match',pick:6,
+d:['Trung thực=Thật thà','Giản dị=Mộc mạc','Kiên trì=Bền bỉ','Yên tĩnh=Im ắng','Nhanh nhẹn=Linh hoạt','Bắt đầu=Khởi đầu','Giúp đỡ=Hỗ trợ','Mong muốn=Ước muốn','Rộng rãi=Thoáng đãng','Vắng vẻ=Hiu quạnh']},
+th1:{t:'Thay thế bằng từ đồng nghĩa',e:'🔄',i:'Em hãy tìm từ đồng nghĩa để thay thế từ được in đậm trong câu mà không làm thay đổi nội dung cơ bản của câu nhé!',ty:'mcq',pick:10,f:q=>q.replace(/\*(.+?)\*/g,'<b class="kw" style="font-size:1em">$1</b>'),
+d:['Lan là một cô bé rất *hiền lành*.=Hiền hậu|Nghịch ngợm|Nhanh nhẹn|Bướng bỉnh','Nam rất *thông minh*, luôn giải quyết các bài toán khó.=Sáng dạ|Chăm chỉ|Cẩn thận|Nhanh nhẹn','Mẹ luôn *lo lắng* khi em đi học về muộn.=Băn khoăn|Vui mừng|Phấn khởi|Bình tĩnh','Cánh đồng lúa quê em rộng *mênh mông*.=Bao la|Chật hẹp|Nhỏ bé|Gọn gàng','Bạn Hoa rất *tỉ mỉ* khi làm từng món đồ thủ công.=Kỹ lưỡng|Cẩu thả|Vội vàng|Qua loa','Trước khi qua đường, em cần *cẩn trọng* quan sát hai bên.=Thận trọng|Nhanh chóng|Tùy tiện|Hấp tấp','Ông em có tính cách rất *đôn hậu*.=Hiền hậu|Nghiêm khắc|Nóng nảy|Khó tính','Cả lớp vô cùng *phấn khởi* khi nhận được phần thưởng.=Hân hoan|Lo âu|Buồn bã|Thất vọng','Chú thỏ chạy rất *nhanh* trên bãi cỏ.=Mau lẹ|Chậm chạp|Lề mề|Từ từ','Bạn Mai luôn *chu đáo* trong việc chuẩn bị đồ dùng học tập.=Cẩn thận|Sơ sài|Cẩu thả|Qua loa','Những chú chim đang *hót* líu lo trên cành cây.=Ca|Kêu|Gáy|Rít','Mẹ em luôn *chăm sóc* vườn rau rất cẩn thận.=Quan tâm|Bỏ mặc|Phá hoại|Tránh né','Bầu trời hôm nay thật *trong xanh*.=Xanh biếc|U ám|Mù mịt|Tối tăm','Bạn Lan có giọng hát rất *ngọt ngào*.=Êm dịu|Chói tai|Ồn ào|Khàn khàn','Những em bé *vui mừng* khi được cô giáo khen ngợi.=Hân hoan|Buồn bã|Lo âu|Bối rối','Bác nông dân *cần cù* làm việc trên cánh đồng.=Siêng năng|Lười nhác|Nhàn rỗi|Hời hợt','Dòng sông quê em *êm đềm* trôi giữa hai bờ xanh mát.=Yên ả|Cuồn cuộn|Dữ dội|Mạnh mẽ','Bạn Minh luôn *giúp đỡ* các bạn trong lớp.=Hỗ trợ|Cản trở|Ngăn cản|Làm phiền','Căn phòng của em luôn *gọn gàng* và sạch sẽ.=Ngăn nắp|Bừa bộn|Lộn xộn|Chật chội','Những bông hoa trong vườn tỏa hương *thơm ngát*.=Ngào ngạt|Hôi hám|Tanh nồng|Khó chịu']},
+th2:{t:'Tìm từ không đồng nghĩa',e:'🕵️',i:'Em hãy tìm từ không đồng nghĩa với các từ còn lại nhé!',ty:'mcq',f:()=>'Từ nào <span class="kw" style="font-size:1em">không đồng nghĩa</span> với các từ còn lại?',
+d:['=Lười biếng|Chăm chỉ|Siêng năng|Cần cù','=Lo lắng|Vui vẻ|Phấn khởi|Hân hoan','=Chật hẹp|Bao la|Mênh mông|Bát ngát','=Độc ác|Hiền hậu|Nhân hậu|Đôn hậu','=Khờ khạo|Thông minh|Sáng dạ|Nhanh trí','=Cẩu thả|Cẩn thận|Kỹ lưỡng|Thận trọng','=Sung sướng|Buồn bã|Sầu muộn|Ưu sầu','=Chậm chạp|Nhanh nhẹn|Mau lẹ|Lanh lẹ','=Nhút nhát|Dũng cảm|Gan dạ|Can đảm','=Bé nhỏ|Rộng rãi|Thênh thang|Rộng lớn']},
+vd1:{t:'Đặt câu với từ đồng nghĩa',e:'✏️',i:'Em hãy sử dụng các từ đồng nghĩa để đặt câu có nghĩa nhé!',ty:'write',
+d:['Quê hương|Quê nhà','Bảo vệ|Giữ gìn','Trẻ em|Thiếu nhi','Yên tĩnh|Tĩnh lặng','Mong muốn|Ước ao','Khám phá|Tìm hiểu','Hùng vĩ|Vĩ đại']},
+vd2:{t:'Chọn từ hợp ngữ cảnh',e:'🎯',i:'Em hãy lựa chọn từ đồng nghĩa phù hợp nhất với sắc thái biểu cảm của câu nhé!',ty:'mcq',ex:1,pick:10,f:q=>q.replace('..........','<span class="kw" style="font-size:1em">&nbsp;&nbsp;&nbsp;?&nbsp;&nbsp;&nbsp;</span>'),
+d:['Dù gặp nhiều khó khăn, chú bộ đội vẫn .......... tiến về phía trước để bảo vệ quê hương.=Gan dạ|Liều lĩnh|Hung hăng|Nóng nảy~Gan dạ thể hiện sự dũng cảm trước khó khăn.','Dòng suối nhỏ chảy .......... qua những khe đá, tạo nên âm thanh róc rách vui tai.=Êm đềm|Ào ạt|Dữ dội|Mạnh mẽ~Êm đềm diễn tả dòng suối chảy nhẹ nhàng.','Những cánh hoa đào .......... khoe sắc dưới ánh nắng mùa xuân.=Rực rỡ|Chói chang|Lấp lánh|Lung linh~Rực rỡ diễn tả vẻ đẹp nổi bật, tươi sáng của hoa.','Nghe tin bố sắp trở về sau chuyến công tác dài ngày, Lan vô cùng .......... .=Sung sướng|Bồn chồn|Lo âu|Buồn tủi~Sung sướng thể hiện niềm vui khi đón bố trở về.','Bà ngoại luôn dành cho các cháu tình yêu thương .......... và ấm áp.=Sâu sắc|Sâu rộng|Cao lớn|Mạnh mẽ~Sâu sắc diễn tả tình cảm đậm đà, chân thành.','Sau cơn mưa, bầu trời trở nên .........., không còn một gợn mây đen.=Trong vắt|Trong trẻo|Trong lành|Trong sáng~Trong vắt gợi vẻ trong trẻo, không có gì che khuất.','Tiếng chim hót .......... trên những vòm cây xanh khiến khu vườn thêm sinh động.=Rộn ràng|Ồn ào|Náo nhiệt|Ầm ĩ~Rộn ràng diễn tả âm thanh vui tươi, náo nức.','Cô giáo nhẹ nhàng .......... chúng em khi thấy cả lớp hoàn thành tốt nhiệm vụ.=Khen ngợi|Chê bai|Trách móc|Nhắc nhở~Khen ngợi thể hiện sự ghi nhận, biểu dương.','Cánh đồng lúa chín trải dài .......... đến tận chân trời.=Bát ngát|Thăm thẳm|Hun hút|Xa xôi~Bát ngát diễn tả không gian rộng lớn, trải dài.','Khi thấy em nhỏ bị ngã, Minh nhanh chóng chạy đến .......... em đứng dậy.=Giúp đỡ|Chỉ dẫn|Khuyên bảo|Nhắc nhở~Giúp đỡ phù hợp với hành động hỗ trợ em nhỏ.','Những tia nắng ban mai .......... xuyên qua kẽ lá, đánh thức khu vườn sau một đêm dài.=Le lói|Chói chang|Gay gắt|Rực lửa~Le lói gợi ánh nắng yếu ớt, nhẹ nhàng của buổi sớm.','Nhìn thấy chú mèo nhỏ bị mắc kẹt trên cành cây, Lan .......... tìm cách giúp đỡ.=Sốt sắng|Hờ hững|Thờ ơ|Lạnh nhạt~Sốt sắng thể hiện sự nhiệt tình, muốn giúp ngay.','Tiếng đàn của cô bé vang lên .......... khiến mọi người say mê lắng nghe.=Du dương|Ồn ã|Náo nhiệt|Dồn dập~Du dương diễn tả tiếng đàn êm ái, lên xuống nhịp nhàng.','Những hàng tre .......... trong gió như đang nghiêng mình chào đón khách.=Đung đưa|Đứng im|Chao đảo|Rung chuyển~Đung đưa diễn tả hàng tre nhẹ nhàng lay động theo gió.','Trước lời xin lỗi chân thành của bạn, Nam vui vẻ .......... và cùng bạn làm hòa.=Tha thứ|Trách móc|Khiển trách|Phê bình~Tha thứ thể hiện việc bỏ qua lỗi lầm khi nhận lời xin lỗi.','Dưới ánh trăng, mặt hồ hiện lên .......... như một tấm gương khổng lồ.=Lấp lánh|Mờ đục|Tối tăm|Âm u~Lấp lánh diễn tả mặt hồ sáng long lanh dưới ánh trăng.','Bằng đôi bàn tay khéo léo, bác thợ mộc đã .......... tạo nên chiếc bàn gỗ tuyệt đẹp.=Cẩn thận|Vội vã|Hấp tấp|Qua loa~Cẩn thận phù hợp với đôi bàn tay khéo léo của bác thợ mộc.','Những em nhỏ vùng cao vui mừng .......... khi nhận được những món quà từ đoàn tình nguyện.=Hớn hở|Buồn bã|Lo lắng|Ngập ngừng~Hớn hở diễn tả niềm vui lộ rõ trên gương mặt.','Con đường làng quanh co, uốn lượn giữa những cánh đồng xanh .......... .=Ngút ngàn|Chật chội|Tù túng|Bức bối~Ngút ngàn diễn tả cánh đồng xanh trải rộng đến tận xa.','Khi nghe cô giáo giảng bài, các bạn học sinh đều .......... chú ý để hiểu rõ nội dung.=Chăm chú|Lơ đãng|Hờ hững|Lơ là~Chăm chú thể hiện sự tập trung cao khi nghe giảng.']}
+};
+const $=s=>document.querySelector(s),app=$('#app'),sh=a=>[...a].sort(()=>Math.random()-.5);
+let prof={n:'',c:'',d:''},ST={},G=null,vol=.7,pv=.7,ac,DB={u:{},last:null};
+try{const j=JSON.parse(localStorage.getItem('tbdn2'));if(j&&j.u)DB=j}catch(e){}
+const esc=s=>String(s).replace(/[&<>"]/g,m=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[m]));
+const key=()=>[prof.n.trim().toLowerCase(),prof.c.trim().toLowerCase(),prof.d].join('|');
+const save=()=>{if(!prof.n)return;DB.u[key()]={p:prof,s:ST};DB.last=prof;try{localStorage.setItem('tbdn2',JSON.stringify(DB))}catch(e){}};
+function tone(f,d,t,s,gm){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();const o=ac.createOscillator(),g=ac.createGain(),n=ac.currentTime+(s||0);o.type=t||'sine';o.frequency.value=f;g.gain.setValueAtTime(Math.max(.0003,(gm||.3)*vol*vol),n);g.gain.exponentialRampToValueAtTime(.0001,n+d);o.connect(g);g.connect(ac.destination);o.start(n);o.stop(n+d)}catch(e){}}
+const snd={ok(){vol&&[660,880,1175].forEach((f,i)=>tone(f,.2,'sine',i*.09))},bad(){vol&&(tone(200,.3,'sawtooth'),tone(150,.35,'sawtooth',.15))},win(){vol&&[523,659,784,1047].forEach((f,i)=>tone(f,.25,'triangle',i*.12))}};
+function sv(v){vol=+v;$('#vi').textContent=vol==0?'🔇':vol<.5?'🔉':'🔊';if(vol){pv=vol;tone(660,.15)}}
+function tg(){if(vol){pv=vol;vol=0}else vol=pv||.7;$('#vr').value=vol;$('#vi').textContent=vol?'🔊':'🔇'}
+let ch=0,mOn=0,mt=null,ms=0;
+const MEL=[523,659,784,659,880,784,659,0,523,659,784,1047,880,784,659,0,698,880,1047,880,784,659,587,0,587,784,659,587,523,0,392,0],BS=[131,131,175,196];
+function music(on){mOn=on;if(on){try{ac=ac||new(window.AudioContext||window.webkitAudioContext)();ac.resume()}catch(e){}if(!mt)mt=setInterval(mtick,290)}}
+function mtick(){if(!mOn||!vol||!ac||ac.state!='running')return;const n=MEL[ms%32];if(n)tone(n,.4,'triangle',0,.07);if(ms%8==0)tone(BS[(ms>>3)%4],1.2,'sine',0,.1);ms++}
+document.addEventListener('click',e=>{if(e.target.type=='range')return;if(!ch)music(1);tone(900,.07,'sine',0,.22);tone(1350,.06,'sine',.035,.16)},true);
+const mascot=`<svg viewBox="0 0 100 100" aria-hidden="true"><path d="M46 30q4-16 8 0M40 32q-8-10-12-2" stroke="#f5a800" stroke-width="4" fill="none" stroke-linecap="round"/><ellipse cx="50" cy="62" rx="36" ry="32" fill="#ffd23f" stroke="#fff" stroke-width="4"/><circle cx="37" cy="54" r="6" fill="#2b2d5b"/><circle cx="63" cy="54" r="6" fill="#2b2d5b"/><circle cx="39" cy="52" r="2" fill="#fff"/><circle cx="65" cy="52" r="2" fill="#fff"/><path d="M43 63h14l-7 8z" fill="#ff9b3d"/><circle cx="27" cy="66" r="6" fill="#ff8fa3" opacity=".7"/><circle cx="73" cy="66" r="6" fill="#ff8fa3" opacity=".7"/></svg>`;
+let view='home',vx='';
+function go(v,x){view=v;vx=x||'';G=null;ch=0;music(1);document.body.classList.toggle('wl',v=='welcome');({home,lv,intro,prof:profile,welcome})[v]();scrollTo(0,0)}
+function welcome(){const l=DB.last||{n:'',c:'',d:''};app.innerHTML=`<div class="welcome">${mascot}<h1><span>TÌM</span> <span>BẠN</span> <span>ĐỒNG NGHĨA</span></h1><div class="card"><h2 style="margin:0 0 12px;font-size:24px">Em đăng ký hoặc đăng nhập nhé!</h2><div class="fields"><label>Họ và tên<input type="text" id="pn" value="${esc(l.n)}" autocomplete="off"></label><label>Lớp<input type="text" id="pc" value="${esc(l.c)}" placeholder="Ví dụ: 5A" autocomplete="off"></label><label>Ngày tháng năm sinh<input type="date" id="pd" value="${esc(l.d)}"></label></div><div id="er"></div><button class="go" onclick="login()">BẮT ĐẦU</button></div></div>`}
+function login(){const n=$('#pn').value.trim(),c=$('#pc').value.trim(),d=$('#pd').value;if(!n||!c||!d){$('#er').innerHTML='<div class="fb no" style="margin-top:12px">Em hãy điền đủ họ và tên, lớp và ngày sinh nhé!</div>';return}prof={n,c,d};const o=DB.u[key()];ST=o?o.s:{};save();go('home')}
+function home(){app.innerHTML=`<div class="hero">${mascot}<p class="bub">Chào ${esc(prof.n)}! Hôm nay mình cùng đi tìm những người bạn đồng nghĩa nhé!</p></div><div class="tiles">${LV.map(l=>`<button class="tile" style="--c:${l.c}" onclick="go('lv','${l.id}')"><i>${l.e}</i><b>${l.n}</b><small>2 thử thách</small></button>`).join('')}</div>`}
+function lv(){const l=LV.find(x=>x.id==vx);app.innerHTML=`<div class="sub"><div class="tiles">${l.d.map(k=>`<button class="tile" style="--c:${l.c}" onclick="go('intro','${k}')"><i>${CH[k].e}</i><b>${CH[k].t}</b></button>`).join('')}</div><button class="back" onclick="go('home')">⬅ Quay lại</button></div>`}
+function intro(){const c=CH[vx];app.innerHTML=`<div class="sub" style="margin-top:20px"><div class="board"><h2>${c.t}</h2>${c.i}</div><button class="go" onclick="start('${vx}')">SẴN SÀNG</button></div>`}
+function start(k){const c=CH[k];let it;
+if(c.ty=='mcq')it=sh(c.d).slice(0,c.pick||c.d.length).map(s=>{const[a,e]=s.split('~'),[q,o]=a.split('='),op=o.split('|');return{q,a:op[0],o:sh(op),e}});
+else if(c.ty=='match'){const p=sh(c.d).slice(0,c.pick||c.d.length).map(s=>s.split('='));it={L:sh(p.map((x,i)=>[x[0],i])),R:sh(p.map((x,i)=>[x[1],i]))}}
+else it=c.d.map(s=>s.split('|'));
+ch=1;music(0);G={k,c,i:0,s:0,it,n:c.ty=='match'?it.L.length:it.length,lock:0,sel:null,err:{},done:0};play()}
+const bar=()=>`<div class="bar"><h2>${G.c.t}</h2><span class="sc">Đúng: <b id="sc">${G.s}</b>/${G.n}</span></div><div class="prog"><i style="width:${(G.c.ty=='match'?G.done:G.i)/G.n*100}%"></i></div>`;
+const upd=()=>$('#sc').textContent=G.s;
+function play(){G.lock=0;({mcq,match,write})[G.c.ty]()}
+function mcq(){const t=G.it[G.i];app.innerHTML=bar()+`<div class="card"><p class="q">${G.c.f(t.q)}</p><div class="opts">${t.o.map((o,j)=>`<button class="opt" onclick="ans(${j})">${o}</button>`).join('')}</div><div id="fb"></div></div>`}
+function ans(j){if(G.lock)return;G.lock=1;const t=G.it[G.i],b=document.querySelectorAll('.opt'),good=t.o[j]==t.a;
+b[j].classList.add(good?'ok':'bad',good?'blink':'shake');good?(G.s++,snd.ok()):snd.bad();upd();
+if(G.c.ex){if(!good)b[t.o.indexOf(t.a)].classList.add('ok');$('#fb').innerHTML=`<div class="fb ${good?'':'no'}"><b>${good?'Giỏi lắm!':'Chưa đúng rồi!'}</b> Đáp án: <b>${t.a}</b>. ${t.e}</div><button class="go next" onclick="nxt()">Tiếp theo</button>`}
+else setTimeout(nxt,1100)}
+function nxt(){G.i++;G.i>=G.n?end():play()}
+function match(){const{L,R}=G.it;app.innerHTML=bar()+`<div class="card"><div class="cols"><div class="col">${L.map(x=>`<button class="opt" id="l${x[1]}" onclick="pl(${x[1]})">${x[0]}</button>`).join('')}</div><div class="col">${R.map(x=>`<button class="opt" id="r${x[1]}" onclick="pr(${x[1]})">${x[0]}</button>`).join('')}</div></div></div>`}
+function pl(i){if(G.lock)return;document.querySelectorAll('.sel').forEach(e=>e.classList.remove('sel'));G.sel=i;$('#l'+i).classList.add('sel')}
+function pr(j){if(G.lock||G.sel==null)return;const i=G.sel,a=$('#l'+i),b=$('#r'+j);G.sel=null;a.classList.remove('sel');G.lock=1;
+if(i==j){a.classList.add('ok','blink');b.classList.add('ok','blink');G.err[i]||G.s++;G.done++;snd.ok();upd();
+setTimeout(()=>{a.style.visibility=b.style.visibility='hidden';a.disabled=b.disabled=true;G.lock=0;document.querySelector('.prog i').style.width=G.done/G.n*100+'%';if(G.done>=G.n)end()},1000)}
+else{G.err[i]=1;a.classList.add('bad','shake');b.classList.add('bad','shake');snd.bad();setTimeout(()=>{a.classList.remove('bad','shake');b.classList.remove('bad','shake');G.lock=0},650)}}
+function write(){const p=G.it[G.i];app.innerHTML=bar()+`<div class="card"><p class="q">Hãy đặt hai câu, mỗi câu dùng một từ đã cho.</p>${p.map((w,k)=>`<div class="pair"><label for="w${k}">Từ vựng ${k+1}: <span class="kw" style="font-size:1em">${w}</span></label><textarea id="w${k}" placeholder="Em viết câu của mình ở đây nhé..."></textarea><div id="m${k}"></div></div>`).join('')}<div id="fb"><button class="go" onclick="chk()">KIỂM TRA</button></div></div>`}
+function chk(){if(G.lock)return;G.lock=1;const p=G.it[G.i];let all=1;
+p.forEach((w,k)=>{const s=$('#w'+k).value.trim(),m=[];if(s.split(/\s+/).length<4)m.push('câu hơi ngắn, em thêm ý nhé');if(!s.toLowerCase().includes(w.toLowerCase()))m.push(`chưa có từ “${w}”`);if(s&&s[0]!==s[0].toUpperCase())m.push('đầu câu cần viết hoa');if(!/[.!?…]$/.test(s))m.push('cuối câu cần có dấu câu');
+if(m.length)all=0;$('#m'+k).innerHTML=m.length?`<div class="fb no">Em xem lại nhé: ${m.join('; ')}.</div>`:`<div class="fb">Tuyệt vời! Câu của em đủ từ, đủ ý và đúng cách viết.</div>`});
+all?(G.s++,snd.ok()):snd.bad();upd();$('#fb').innerHTML=`<p style="text-align:center;margin:0">Em đọc lại xem câu đã hợp nghĩa chưa nhé!</p><button class="go next" onclick="nxt()">Tiếp theo</button>`}
+function end(){ch=0;music(1);const k=G.k,t=ST[k]||{p:0},pc=Math.round(G.s/G.n*100),st=pc>=90?3:pc>=60?2:1;t.p++;t.l=pc;ST[k]=t;save();snd.win();
+app.innerHTML=`<div class="card end"><div class="stars">${'⭐'.repeat(st)}${'☆'.repeat(3-st)}</div><h2>Em đúng ${G.s}/${G.n} câu!</h2><p>${st==3?'Xuất sắc! Em đã tìm được gần hết các bạn đồng nghĩa rồi.':st==2?'Giỏi quá! Chơi thêm một lần nữa để đạt 3 sao nhé.':'Cố lên nào! Mình thử lại để làm quen thêm với các bạn đồng nghĩa nhé.'}</p><div class="row"><button class="go" onclick="start('${k}')">CHƠI LẠI</button><button class="go alt" onclick="go('home')">TIẾP TỤC</button></div></div>`}
+function profile(){app.innerHTML=`<div class="sub"><div class="hero">${mascot}<p class="bub">Hồ sơ của em</p></div><div class="card"><div class="fields"><div>Họ và tên<br><b>${esc(prof.n)}</b></div><div>Lớp<br><b>${esc(prof.c)}</b></div><div>Ngày sinh<br><b>${prof.d.split('-').reverse().join('/')}</b></div></div>
+<table><tr><th>Thử thách</th><th>Số lần chơi</th><th>Đúng (lần gần nhất)</th></tr>${Object.keys(CH).map(k=>{const t=ST[k];return`<tr><td>${CH[k].e} ${CH[k].t}</td><td>${t?t.p:0}</td><td>${t?`<div class="meter"><i style="width:${t.l}%"></i></div>${t.l}%`:'Chưa chơi'}</td></tr>`}).join('')}</table></div><div class="row"><button class="back" onclick="go('home')">⬅ Quay lại</button><button class="back" onclick="go('welcome')">Đổi bạn khác</button></div></div>`}
+go('welcome');
+</script></body></html>
